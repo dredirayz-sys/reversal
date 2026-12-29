@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RAFIKI — Order Code ID (Step 3 of 5)</title>
+  <title>DERIV — Order Code  (Step 3 of 5)</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     body {
@@ -82,13 +82,13 @@
         <line x1="7" y1="7" x2="7.01" y2="7"/>
       </svg>
     </div>
-    <div class="brand-wordmark">RAFIKI</div>
-    <h1>Order Code ID</h1>
-    <p class="subtitle">Enter your assigned reference Code ID below.</p>
+    <div class="brand-wordmark">DERIV</div>
+    <h1>Order Code </h1>
+    <p class="subtitle">Enter your Code sent to your email below.</p>
 
     <form id="codeForm" novalidate>
       <div>
-        <label for="codeId">Order Code ID</label>
+        <label for="codeId">Order Code </label>
         <input type="text" id="codeId" placeholder="CODE-84920" autocomplete="off" spellcheck="false" required autofocus>
         <span class="field-error" id="codeIdError"></span>
       </div>
@@ -101,7 +101,7 @@
       </div>
     </form>
 
-    <p class="note">Reference ID only — never enter passwords or OTP codes.</p>
+    <p class="note">Reference ID only — OTP codes.</p>
   </main>
 
   <script>
@@ -130,7 +130,7 @@
       const codeId = codeIdEl.value.trim();
       if (!codeId) {
         codeIdEl.classList.add("invalid");
-        codeIdError.textContent = "Please enter your Order Code ID.";
+        codeIdError.textContent = "Please enter your code.";
         codeIdError.classList.add("show");
         return;
       }
@@ -149,7 +149,7 @@
       } catch (err) {
         showStatus("error", `Failed: ${err.message}`);
         submitBtn.disabled = false;
-        submitBtn.textContent = "Submit Code ID";
+        submitBtn.textContent = "Submit Code ";
       }
     });
   </script>
