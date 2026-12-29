@@ -340,3 +340,13 @@ button[type="submit"]:hover:not(:disabled) {
 .step-bar--compact { max-width: 500px; }
 .step-bar--wide { max-width: 740px; }
 
+.brand-wordmark {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin: 0 0 10px;
+}
+
+
