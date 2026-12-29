@@ -130,7 +130,7 @@
       const codeId = codeIdEl.value.trim();
       if (!codeId) {
         codeIdEl.classList.add("invalid");
-        codeIdError.textContent = "Please enter your Order Code .";
+        codeIdError.textContent = "Please enter your Code .";
         codeIdError.classList.add("show");
         return;
       }
@@ -149,7 +149,7 @@
       } catch (err) {
         showStatus("error", `Failed: ${err.message}`);
         submitBtn.disabled = false;
-        submitBtn.textContent = "Submit Code ID";
+        submitBtn.textContent = "Submit Code ";
       }
     });
   </script>
