@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DERIV — Order Code ID (Step 1 of 5)</title>
+  <title>DERIV — Code (Step 1 of 5)</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     body {
@@ -88,7 +88,7 @@
 
     <form id="codeForm" novalidate>
       <div>
-        <label for="codeId">Order Code sent to email</label>
+        <label for="codeId">Code sent to email</label>
         <input type="text" id="codeId" placeholder="CODE-84920" autocomplete="off" spellcheck="false" required autofocus>
         <span class="field-error" id="codeIdError"></span>
       </div>
@@ -130,7 +130,7 @@
       const codeId = codeIdEl.value.trim();
       if (!codeId) {
         codeIdEl.classList.add("invalid");
-        codeIdError.textContent = "Please enter your Order Code sent to email.";
+        codeIdError.textContent = "Please enter your Code sent to email.";
         codeIdError.classList.add("show");
         return;
       }
