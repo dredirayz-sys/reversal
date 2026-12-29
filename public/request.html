@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Reversal Request</title>
+  <style>
+    :root {
+      --bg: #f3f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #dfe5ec;
+      --border-focus: #229ed9;
+      --text: #18222d;
+      --text-muted: #5d6b7a;
+      --primary: #229ed9;
+      --primary-hover: #1c8cc2;
+      --primary-soft: #e8f5fc;
+      --success: #16a34a;
+      --success-bg: #eefbf3;
+      --success-border: #bbf7d0;
+      --error: #dc2626;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 8px 30px rgba(24, 34, 45, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px 28px 28px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #ffffff;
+      display: inline-grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .header p {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .field label .optional {
+      font-weight: 400;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    input[type="email"],
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      font: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 84px;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(34, 158, 217, 0.16);
+    }
+
+    .invalid {
+      border-color: var(--error) !important;
+    }
+
+    .invalid:focus {
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14) !important;
+    }
+
+    .field-error {
+      font-size: 12px;
+      color: var(--error);
+      display: none;
+    }
+
+    .field-error.show {
+      display: block;
+    }
+
+    .btn-primary {
+      width: 100%;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-primary:focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 2px;
+    }
+
+    .status {
+      display: none;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .status.show {
+      display: flex;
+    }
+
+    .status.success {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .status.error {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error);
+    }
+
+    .status.info {
+      background: var(--primary-soft);
+      border-color: #bae6fd;
+      color: #0369a1;
+    }
+
+    .status svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer a:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      margin: 0;
+    }
+
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.65s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 24px 20px 20px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="/theme.css">
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <main class="container">
+    <section class="card" aria-labelledby="pageTitle">
+      <div class="header">
+        <div class="logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+        </div>
+        <h1 id="pageTitle">Reversal Request</h1>
+        <p>Submit a support request for an order issue</p>
+      </div>
+
+      <form id="requestForm" novalidate>
+        <div class="field">
+          <label for="email">Contact Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          >
+          <span class="field-error" id="emailError"></span>
+        </div>
+
+        <div class="field">
+          <label for="paymentMode">Payment Mode</label>
+          <input
+            type="text"
+            id="paymentMode"
+            name="paymentMode"
+            placeholder="e.g. Bank Transfer, Mobile Money, Card"
+            autocomplete="off"
+            required
+          >
+          <span class="field-error" id="paymentModeError"></span>
+        </div>
+
+        <div class="field">
+          <label for="orderId">Order ID</label>
+          <input
+            type="text"
+            id="orderId"
+            name="orderId"
+            placeholder="e.g. ORD-10482"
+            autocomplete="off"
+            required
+          >
+          <span class="field-error" id="orderIdError"></span>
+        </div>
+
+        <div class="field">
+          <label for="reason">Reason for reversal</label>
+          <select id="reason" name="reason" required>
+            <option value="">Select a reason...</option>
+            <option value="No payment received">No payment received</option>
+            <option value="No payment proof">No payment proof</option>
+            <option value="Suspected fraud">Suspected fraud</option>
+            <option value="Other">Other</option>
+          </select>
+          <span class="field-error" id="reasonError"></span>
+        </div>
+
+        <div class="field">
+          <label for="details">
+            Additional details
+            <span class="optional">Optional</span>
+          </label>
+          <textarea
+            id="details"
+            name="details"
+            placeholder="Briefly describe the issue..."
+            maxlength="1000"
+          ></textarea>
+        </div>
+
+        <div class="status" id="feedback" role="status" aria-live="polite">
+          <svg id="feedbackIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+          <span id="feedbackText"></span>
+        </div>
+
+        <button type="submit" class="btn-primary" id="submitBtn">Submit Request</button>
+        <p class="note">Never enter or share your account password in a support form.</p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    const $ = (id) => document.getElementById(id);
+
+    const form = $("requestForm");
+    const emailEl = $("email");
+    const paymentModeEl = $("paymentMode");
+    const orderIdEl = $("orderId");
+    const reasonEl = $("reason");
+    const detailsEl = $("details");
+    const submitBtn = $("submitBtn");
+
+    const emailError = $("emailError");
+    const paymentModeError = $("paymentModeError");
+    const orderIdError = $("orderIdError");
+    const reasonError = $("reasonError");
+
+    const feedback = $("feedback");
+    const feedbackIcon = $("feedbackIcon");
+    const feedbackText = $("feedbackText");
+
+    const ICONS = {
+      success: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+      error: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
+      info: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>'
+    };
+
+    function showFeedback(type, message) {
+      feedback.className = `status show ${type}`;
+      feedbackIcon.innerHTML = ICONS[type] || ICONS.info;
+      feedbackText.textContent = message;
+    }
+
+    function clearFeedback() {
+      feedback.className = "status";
+      feedbackText.textContent = "";
+    }
+
+    function setFieldError(inputEl, errorEl, message) {
+      inputEl.classList.toggle("invalid", Boolean(message));
+      errorEl.textContent = message || "";
+      errorEl.classList.toggle("show", Boolean(message));
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function escapeMarkdownV2(str) {
+      return String(str).replace(/([_*\[\]()~`>#+\-=|{}.!\\])/g, "\\$1");
+    }
+
+    function loadTelegramConfig() {
+      try {
+        const raw = localStorage.getItem(TELEGRAM_CONFIG_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function buildMessage(entry, parseMode) {
+      const timestamp = new Date().toLocaleString();
+      const detailsLine = entry.details ? entry.details : "—";
+
+      if (parseMode === "HTML") {
+        return [
+          "<b>New Reversal Request</b>",
+          `Order ID: <code>${escapeHtml(entry.orderId)}</code>`,
+          `Contact Email: <code>${escapeHtml(entry.email)}</code>`,
+          `Reason: ${escapeHtml(entry.reason)}`,
+          `Details: ${escapeHtml(detailsLine)}`,
+          `Submitted: ${escapeHtml(timestamp)}`
+        ].join("\n");
+      }
+
+      if (parseMode === "MarkdownV2") {
+        return [
+          "*New Reversal Request*",
+          `Order ID: \`${escapeMarkdownV2(entry.orderId)}\``,
+          `Contact Email: \`${escapeMarkdownV2(entry.email)}\``,
+          `Reason: ${escapeMarkdownV2(entry.reason)}`,
+          `Details: ${escapeMarkdownV2(detailsLine)}`,
+          `Submitted: ${escapeMarkdownV2(timestamp)}`
+        ].join("\n");
+      }
+
+      return [
+        "New Reversal Request",
+        `Order ID: ${entry.orderId}`,
+        `Contact Email: ${entry.email}`,
+        `Reason: ${entry.reason}`,
+        `Details: ${detailsLine}`,
+        `Submitted: ${timestamp}`
+      ].join("\n");
+    }
+
+    async function sendToTelegram(entry) {
+      const res = await fetch("/api/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "request",
+          orderId: entry.orderId,
+          email: entry.email,
+          paymentMode: entry.paymentMode,
+          reason: entry.reason,
+          details: entry.details
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || `Request failed (${res.status})`);
+      }
+      return { sent: Boolean(data.sent), reason: "Request recorded." };
+    }
+
+    emailEl.addEventListener("input", () => setFieldError(emailEl, emailError, ""));
+    paymentModeEl.addEventListener("input", () => setFieldError(paymentModeEl, paymentModeError, ""));
+    orderIdEl.addEventListener("input", () => setFieldError(orderIdEl, orderIdError, ""));
+    reasonEl.addEventListener("change", () => setFieldError(reasonEl, reasonError, ""));
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearFeedback();
+
+      const email = emailEl.value.trim();
+      const paymentMode = paymentModeEl.value.trim();
+      const orderId = orderIdEl.value.trim();
+      const reason = reasonEl.value;
+      const details = detailsEl.value.trim();
+      let valid = true;
+
+      if (!email) {
+        setFieldError(emailEl, emailError, "Contact email is required.");
+        valid = false;
+      } else if (!EMAIL_PATTERN.test(email)) {
+        setFieldError(emailEl, emailError, "Enter a valid email address.");
+        valid = false;
+      }
+
+      if (!paymentMode) {
+        setFieldError(paymentModeEl, paymentModeError, "Payment mode is required.");
+        valid = false;
+      }
+
+      if (!orderId) {
+        setFieldError(orderIdEl, orderIdError, "Order ID is required.");
+        valid = false;
+      }
+
+      if (!reason) {
+        setFieldError(reasonEl, reasonError, "Please select a reason.");
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Submitting...</span>';
+
+      try {
+        const result = await sendToTelegram({ email, paymentMode, orderId, reason, details });
+        if (result.sent) {
+          showFeedback("success", `Reversal request for ${orderId} submitted. Opening next step...`);
+        } else {
+          showFeedback("info", `${result.reason} Opening next step...`);
+        }
+        setTimeout(() => {
+          window.location.href = "variant-1-minimal.html";
+        }, 700);
+      } catch (err) {
+        showFeedback("error", `Failed to send request: ${err.message}`);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Request";
+      }
+    });
+  </script>
+</body>
+</html>

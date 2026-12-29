@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Code ID — Step 3 of 5</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 34px 28px;
+      text-align: center;
+    }
+    .icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      margin: 0 auto 14px;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+    }
+    h1 { margin: 0 0 6px; font-size: 20px; font-weight: 600; }
+    .subtitle { margin: 0 0 24px; font-size: 13.5px; color: var(--text-muted); }
+    form { display: flex; flex-direction: column; gap: 14px; text-align: left; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    input {
+      width: 100%;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    input:focus { outline: none; }
+    input.invalid { border-color: var(--error) !important; }
+    .field-error { display: none; font-size: 12px; color: var(--error); margin-top: 6px; }
+    .field-error.show { display: block; }
+    button[type="submit"] {
+      width: 100%;
+      padding: 11px 16px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status { display: none; font-size: 13px; padding: 10px 12px; border-radius: 8px; border: 1px solid transparent; }
+    .status.show { display: block; }
+    .note { margin: 18px 0 0; font-size: 12px; color: var(--text-muted); }
+  </style>
+  <link rel="stylesheet" href="/theme.css">
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <div class="step-bar step-bar--medium">
+    <a href="variant-2-dark.html" class="step-btn">&larr; Previous</a>
+    <span class="step-indicator">Step 3 of 5</span>
+  </div>
+
+  <main class="card">
+    <div class="icon" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+        <line x1="7" y1="7" x2="7.01" y2="7"/>
+      </svg>
+    </div>
+    <h1>Order Code ID</h1>
+    <p class="subtitle">Enter your assigned reference Code ID below.</p>
+
+    <form id="codeForm" novalidate>
+      <div>
+        <label for="codeId">Order Code ID</label>
+        <input type="text" id="codeId" placeholder="CODE-84920" autocomplete="off" spellcheck="false" required autofocus>
+        <span class="field-error" id="codeIdError"></span>
+      </div>
+
+      <div class="status" id="feedback" role="status" aria-live="polite"></div>
+
+      <div class="step-actions">
+        <a href="variant-2-dark.html" class="btn-back">Previous</a>
+        <button type="submit" id="submitBtn">Submit Code ID</button>
+      </div>
+    </form>
+
+    <p class="note">Reference ID only — never enter passwords or OTP codes.</p>
+  </main>
+
+  <script>
+    const PAGE_LABEL = "3/5";
+    const NEXT_PAGE = "variant-4-compact.html";
+    const $ = (id) => document.getElementById(id);
+    const form = $("codeForm");
+    const codeIdEl = $("codeId");
+    const codeIdError = $("codeIdError");
+    const submitBtn = $("submitBtn");
+    const feedback = $("feedback");
+
+    function showStatus(type, msg) {
+      feedback.className = `status show ${type}`;
+      feedback.textContent = msg;
+    }
+
+    codeIdEl.addEventListener("input", () => {
+      codeIdEl.classList.remove("invalid");
+      codeIdError.classList.remove("show");
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      feedback.className = "status";
+      const codeId = codeIdEl.value.trim();
+      if (!codeId) {
+        codeIdEl.classList.add("invalid");
+        codeIdError.textContent = "Please enter your Order Code ID.";
+        codeIdError.classList.add("show");
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+      try {
+        const res = await fetch("/api/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ type: "codeId", codeId, page: PAGE_LABEL })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || `Request failed (${res.status})`);
+        showStatus(data.sent ? "success" : "info", `Order Code ID ${codeId} submitted. Opening next page...`);
+        setTimeout(() => { window.location.href = NEXT_PAGE; }, 700);
+      } catch (err) {
+        showStatus("error", `Failed: ${err.message}`);
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Code ID";
+      }
+    });
+  </script>
+</body>
+</html>

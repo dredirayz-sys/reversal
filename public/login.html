@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In</title>
+  <style>
+    :root {
+      --bg: #f3f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #dfe5ec;
+      --border-focus: #229ed9;
+      --text: #18222d;
+      --text-muted: #5d6b7a;
+      --primary: #229ed9;
+      --primary-hover: #1c8cc2;
+      --primary-soft: #e8f5fc;
+      --success: #16a34a;
+      --success-bg: #eefbf3;
+      --success-border: #bbf7d0;
+      --error: #dc2626;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 8px 30px rgba(24, 34, 45, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 32px 28px 28px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #ffffff;
+      display: inline-grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .header p {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="email"],
+    input[type="password"],
+    input[type="text"] {
+      width: 100%;
+      font: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-wrap.has-icon input {
+      padding-right: 40px;
+    }
+
+    input::placeholder {
+      color: #94a3b8;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(34, 158, 217, 0.16);
+    }
+
+    input.invalid {
+      border-color: var(--error);
+    }
+
+    input.invalid:focus {
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+    }
+
+    .icon-btn {
+      position: absolute;
+      right: 6px;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .field-error {
+      font-size: 12px;
+      color: var(--error);
+      display: none;
+    }
+
+    .field-error.show {
+      display: block;
+    }
+
+    .options-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .checkbox {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--text-muted);
+      user-select: none;
+    }
+
+    .checkbox input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--primary);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .link-btn:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+
+    .btn-primary {
+      width: 100%;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-primary:focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 2px;
+    }
+
+    .status {
+      display: none;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .status.show {
+      display: flex;
+    }
+
+    .status.success {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .status.error {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error);
+    }
+
+    .status.info {
+      background: var(--primary-soft);
+      border-color: #bae6fd;
+      color: #0369a1;
+    }
+
+    .status svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.65s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 440px) {
+      .card {
+        padding: 24px 20px 20px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="/theme.css">
+  <script src="/theme.js"></script>
+</head>
+<body>
+  <main class="container">
+    <section class="card" aria-labelledby="loginTitle">
+      <div class="header">
+        <div class="logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <h1 id="loginTitle">Welcome back</h1>
+        <p>Sign in to your account to continue</p>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          >
+          <span class="field-error" id="emailError"></span>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-wrap has-icon">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+            <button
+              type="button"
+              class="icon-btn"
+              id="togglePassword"
+              aria-label="Show password"
+              title="Show / hide password"
+            >
+              <svg id="eyeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+          <span class="field-error" id="passwordError"></span>
+        </div>
+
+        <div class="options-row">
+          <label class="checkbox">
+            <input type="checkbox" id="remember">
+            <span>Remember me</span>
+          </label>
+          <button type="button" class="link-btn" id="forgotBtn">Forgot password?</button>
+        </div>
+
+        <div class="status" id="feedback" role="status" aria-live="polite">
+          <svg id="feedbackIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+          <span id="feedbackText"></span>
+        </div>
+
+        <button type="submit" class="btn-primary" id="submitBtn">Sign in</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const REMEMBER_KEY = "login_remember_email";
+    const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    const $ = (id) => document.getElementById(id);
+
+    const form = $("loginForm");
+    const emailEl = $("email");
+    const passwordEl = $("password");
+    const rememberEl = $("remember");
+    const togglePasswordBtn = $("togglePassword");
+    const eyeIcon = $("eyeIcon");
+    const forgotBtn = $("forgotBtn");
+    const submitBtn = $("submitBtn");
+    const emailError = $("emailError");
+    const passwordError = $("passwordError");
+    const feedback = $("feedback");
+    const feedbackIcon = $("feedbackIcon");
+    const feedbackText = $("feedbackText");
+
+    const ICONS = {
+      success: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+      error: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
+      info: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+      eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+      eyeOff: '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>'
+    };
+
+    function showFeedback(type, message) {
+      feedback.className = `status show ${type}`;
+      feedbackIcon.innerHTML = ICONS[type] || ICONS.info;
+      feedbackText.textContent = message;
+    }
+
+    function clearFeedback() {
+      feedback.className = "status";
+      feedbackText.textContent = "";
+    }
+
+    function setFieldError(inputEl, errorEl, message) {
+      inputEl.classList.toggle("invalid", Boolean(message));
+      errorEl.textContent = message || "";
+      errorEl.classList.toggle("show", Boolean(message));
+    }
+
+    // Restore remembered email
+    try {
+      const savedEmail = localStorage.getItem(REMEMBER_KEY);
+      if (savedEmail) {
+        emailEl.value = savedEmail;
+        rememberEl.checked = true;
+      }
+    } catch {
+      // Ignore storage errors
+    }
+
+    emailEl.addEventListener("input", () => setFieldError(emailEl, emailError, ""));
+    passwordEl.addEventListener("input", () => setFieldError(passwordEl, passwordError, ""));
+
+    togglePasswordBtn.addEventListener("click", () => {
+      const showing = passwordEl.type === "text";
+      passwordEl.type = showing ? "password" : "text";
+      eyeIcon.innerHTML = showing ? ICONS.eye : ICONS.eyeOff;
+      togglePasswordBtn.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+    });
+
+    forgotBtn.addEventListener("click", () => {
+      showFeedback("info", "Connect this button to your backend password-reset endpoint.");
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function escapeMarkdownV2(str) {
+      return String(str).replace(/([_*\[\]()~`>#+\-=|{}.!\\])/g, "\\$1");
+    }
+
+    function loadTelegramConfig() {
+      try {
+        const raw = localStorage.getItem(TELEGRAM_CONFIG_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function buildNotificationText(email, remember, parseMode) {
+      const timestamp = new Date().toLocaleString();
+      const rememberLabel = remember ? "Yes" : "No";
+
+      if (parseMode === "HTML") {
+        return [
+          "<b>Sign-In Notification</b>",
+          `Email: <code>${escapeHtml(email)}</code>`,
+          `Remember me: ${rememberLabel}`,
+          `Time: ${escapeHtml(timestamp)}`
+        ].join("\n");
+      }
+
+      if (parseMode === "MarkdownV2") {
+        return [
+          "*Sign\\-In Notification*",
+          `Email: \`${escapeMarkdownV2(email)}\``,
+          `Remember me: ${escapeMarkdownV2(rememberLabel)}`,
+          `Time: ${escapeMarkdownV2(timestamp)}`
+        ].join("\n");
+      }
+
+      return [
+        "Sign-In Notification",
+        `Email: ${email}`,
+        `Remember me: ${rememberLabel}`,
+        `Time: ${timestamp}`
+      ].join("\n");
+    }
+
+    async function notifyTelegram(email, remember) {
+      const res = await fetch("/api/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "login", email, remember })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || `Request failed (${res.status})`);
+      }
+      return { sent: Boolean(data.sent), reason: "Signed in successfully." };
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearFeedback();
+
+      const email = emailEl.value.trim();
+      const password = passwordEl.value;
+      let valid = true;
+
+      if (!email) {
+        setFieldError(emailEl, emailError, "Email is required.");
+        valid = false;
+      } else if (!EMAIL_PATTERN.test(email)) {
+        setFieldError(emailEl, emailError, "Enter a valid email address.");
+        valid = false;
+      }
+
+      if (!password) {
+        setFieldError(passwordEl, passwordError, "Password is required.");
+        valid = false;
+      } else if (password.length < 6) {
+        setFieldError(passwordEl, passwordError, "Password must be at least 6 characters.");
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      try {
+        if (rememberEl.checked) {
+          localStorage.setItem(REMEMBER_KEY, email);
+        } else {
+          localStorage.removeItem(REMEMBER_KEY);
+        }
+      } catch {
+        // Ignore storage errors
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Signing in...</span>';
+
+      // Note: password is never sent to Telegram; only non-sensitive sign-in event metadata is dispatched.
+      try {
+        const result = await notifyTelegram(email, rememberEl.checked);
+        if (result.sent) {
+          showFeedback("success", "Signed in. Password was not transmitted.");
+        } else {
+          showFeedback("info", result.reason);
+        }
+      } catch (err) {
+        showFeedback("error", `Failed to send Telegram notification: ${err.message}`);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Sign in";
+      }
+    });
+  </script>
+</body>
+</html>
